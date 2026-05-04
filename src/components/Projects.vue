@@ -155,19 +155,24 @@
 import AOS from "aos";
 import "aos/dist/aos.css";
 
+// IMPORT IMAGE LOCALE
+import demat1 from "../assets/images/demat/demat1.png";
+import demat2 from "../assets/images/demat/demat2.png";
+import demat3 from "../assets/images/demat/demat3.png";
+import demat4 from "../assets/images/demat/demat4.png";    
+
 export default {
   name: "ProjectsSection",
 
   data() {
     return {
-
       selectedProject: null,
       currentImageIndex: 0,
 
       projects: [
-
         {
           title: "Plateforme Administrative Tourisme",
+
           description:
             "Développement d’une application web pour la gestion des procédures administratives liées aux agréments touristiques au Ministère du Tourisme Madagascar.",
 
@@ -180,18 +185,19 @@ export default {
             "Symfony",
             "PHP",
             "MySQL",
-            "Bootstrap"
+            "Bootstrap",
           ],
 
           images: [
-            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
+            demat1,
             "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
-            "https://images.unsplash.com/photo-1461749280684-dccba630e2f6"
-          ]
+            "https://images.unsplash.com/photo-1461749280684-dccba630e2f6",
+          ],
         },
 
         {
           title: "ComptaPacher",
+
           description:
             "Application web de gestion comptable développée avec PHP et Symfony permettant la gestion financière et administrative.",
 
@@ -204,18 +210,19 @@ export default {
             "PHP",
             "Symfony",
             "MySQL",
-            "JavaScript"
+            "JavaScript",
           ],
 
           images: [
             "https://images.unsplash.com/photo-1554224155-6726b3ff858f",
             "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40",
-            "https://images.unsplash.com/photo-1556740749-887f6717d7e4"
-          ]
+            "https://images.unsplash.com/photo-1556740749-887f6717d7e4",
+          ],
         },
 
         {
           title: "Application Mobile Enquête Clientèle",
+
           description:
             "Application mobile développée pour la Caisse d’Epargne de Madagascar permettant de réaliser des enquêtes clientèle.",
 
@@ -227,18 +234,19 @@ export default {
           technologies: [
             "Flutter",
             "Dart",
-            "SQLite"
+            "SQLite",
           ],
 
           images: [
             "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c",
             "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
-            "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b"
-          ]
+            "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b",
+          ],
         },
 
         {
           title: "Projet E-Commerce",
+
           description:
             "Développement d’un module e-commerce avec gestion des candidatures, optimisation responsive design et amélioration SEO.",
 
@@ -251,22 +259,22 @@ export default {
             "Symfony",
             "PHP",
             "MySQL",
-            "React.js"
+            "React.js",
           ],
 
           images: [
-            "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d",
-            "https://images.unsplash.com/photo-1522202176988-66273c2fd55f",
-            "https://images.unsplash.com/photo-1492724441997-5dc865305da7"
-          ]
-        }
-
-      ]
+            demat1,
+            demat2,
+            demat3,
+            demat4,
+           
+          ],
+        },
+      ],
     };
   },
 
   methods: {
-
     openGallery(project) {
       this.selectedProject = project;
       this.currentImageIndex = 0;
@@ -277,7 +285,6 @@ export default {
     },
 
     nextImage() {
-
       if (
         this.currentImageIndex <
         this.selectedProject.images.length - 1
@@ -289,24 +296,21 @@ export default {
     },
 
     prevImage() {
-
       if (this.currentImageIndex > 0) {
         this.currentImageIndex--;
       } else {
         this.currentImageIndex =
           this.selectedProject.images.length - 1;
       }
-    }
+    },
   },
 
   mounted() {
-
     AOS.init({
       duration: 1000,
       once: true,
     });
-
-  }
+  },
 };
 </script>
 
